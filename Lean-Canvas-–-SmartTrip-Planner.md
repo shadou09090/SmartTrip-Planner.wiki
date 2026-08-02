@@ -1,4 +1,4 @@
-# Lean Canvas – SmartTrip Planner
+# 📊 Lean Canvas – SmartTrip Planner
 
 ## **Problema**
 
