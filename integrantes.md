@@ -41,3 +41,11 @@ GitHub: Juanchap
 Laura Salome Carrero Guevara,
 Rol: Lider,
 Nombre de GitHub: KURAPlRA
+**Biografía:** Estudiante de Ingeniería de Sistemas en cuarto semestre, interesada en cyberseguridad, y diseño de proyectos
+
+**Responsabilidades**:
+Liderar las pruebas de integración para asegurar que todas las partes operen sin errores antes de la entrega.
+Asignar tareas
+definir el cronograma de entregas
+asegurar que el proyecto cumpla con los requisitos pedidos
+
