@@ -1,6 +1,6 @@
 **SmartTrip Planner**
 
-Daniel Mauricio Plazas López
+**Daniel Mauricio Plazas López**
 
 **Biografía:** Estudiante de Ingeniería de Sistemas en cuarto semestre, con interés en el manejo y diseño de bases de datos.
 
@@ -30,7 +30,10 @@ Daniel Mauricio Plazas López
 
 **GitHub:** [shadou09090](https://github.com/shadou09090)
 
-Juan Felipe Chaparro Jurado
+***
+
+
+**Juan Felipe Chaparro Jurado**
 
 **Biografía:** Estudiante de Ingeniería de Sistemas en cuarto semestre, interés en lenguajes de programación como c++, java, sql para poder solucionar problemas fundamentales del mundo desde el lado tecnológico
 
@@ -48,7 +51,7 @@ GitHub: Juanchap
 
 ***
 
-Laura Salome Carrero Guevara
+**Laura Salome Carrero Guevara**
 
 **Rol**: Lider
 
