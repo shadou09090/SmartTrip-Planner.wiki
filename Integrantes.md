@@ -63,5 +63,7 @@ GitHub: Juanchap
 * Definir el cronograma de entregas.
 * Asegurar que el proyecto cumpla con los requisitos pedidos.
 
-Nombre de GitHub: KURAPlRA
+
+**GitHub:** [KURAPlRA](https://github.com/KURAPlRA)
+
 
