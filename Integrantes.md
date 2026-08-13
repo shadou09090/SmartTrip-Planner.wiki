@@ -37,7 +37,7 @@
 
 **Biografía:** Estudiante de Ingeniería de Sistemas en cuarto semestre, interés en lenguajes de programación como c++, java, sql para poder solucionar problemas fundamentales del mundo desde el lado tecnológico
 
-**Rol**: Backend,
+**Rol**: Backend
 
 **Responsabilidades**:
 
