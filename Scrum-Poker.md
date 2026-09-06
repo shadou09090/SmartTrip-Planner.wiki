@@ -1,0 +1,1 @@
+Aquí están las evidencias de 3 historias de usuario donde se paso por la aplicación de cartas para hacer la votación de complejidad de esas 3 historias de usuario, las historias de usuarios usadas fueron la 009, 014, 017
