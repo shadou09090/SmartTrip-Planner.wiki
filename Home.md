@@ -3,6 +3,7 @@
 Bienvenido a la wiki del **Modo Avion**. Esta página detalla los pilares fundamentales y las ideas centrales que guían el diseño, desarrollo y propósito de esta aplicación web.
 
 ---
+.
 
 ## El Problema
 Planear un viaje suele ser un proceso caótico. Los usuarios tienen que saltar entre múltiples pestañas y aplicaciones: una para ver vuelos, otra para buscar alojamiento, Google Maps para calcular distancias y hojas de cálculo o notas para llevar el presupuesto. Esto genera fatiga de decisión y pérdida de tiempo.
