@@ -1,53 +1,36 @@
 # Wiki del Proyecto — SmartTrip Planner
 
-## Equipo: SmartTrip Planner
+## Índice de Contenidos
 
-**SmartTrip Planner** es una aplicación web desarrollada por el equipo **Modo Avión**, cuyo objetivo es facilitar la planificación de viajes mediante la centralización de información relacionada con vuelos, alojamiento, actividades, mapas, presupuesto e itinerarios.
-
----
-
-# 📑 Índice de Contenidos
-
-1. [🌎 Visión General del Proyecto](#1-🌎-visión-general-del-proyecto)
-2. [📋 Gestión de Requerimientos](#2-gestión-de-requerimientos)
+1. [Visión General del Proyecto](#1-visión-general-del-proyecto)
+2. [Gestión de Requerimientos](#2-gestión-de-requerimientos)
    - [2.1 Casos de Uso / Historias de Usuario](#21-casos-de-uso--historias-de-usuario)
-3. [🏗️ Arquitectura y Diseño](#3-🏗️-arquitectura-y-diseño)
-   - [3.1 Arquitectura General](#31-arquitectura-general)
-   - [3.2 Arquitectura por Capas](#32-arquitectura-por-capas)
-   - [3.3 Flujo de Comunicación](#33-flujo-de-comunicación)
-   - [3.4 Componentes Principales](#34-componentes-principales)
-   - [3.5 Integración con Servicios Externos](#35-integración-con-servicios-externos)
-   - [3.6 Organización del Backend](#36-organización-del-backend)
-   - [3.7 Principios de Diseño](#37-principios-de-diseño)
-4. [🛠️ Componentes y Tecnologías](#4-🛠️-componentes-y-tecnologías)
+3. [Arquitectura y Diseño](#3-arquitectura-y-diseño)
+4. [Componentes y Tecnologías](#4-componentes-y-tecnologías)
    - [4.1 Frontend](#41-frontend)
    - [4.2 Backend](#42-backend)
    - [4.3 Base de Datos](#43-base-de-datos)
    - [4.4 Automatización](#44-automatización)
+5. [Diagramas del Sistema](#5-diagramas-del-sistema)
+6. [Modelo de Inteligencia Artificial](#6-modelo-de-inteligencia-artificial)
+   - [6.1 Fuente de Datos](#61-fuente-de-datos)
+   - [6.2 Librerías y Modelos](#62-librerías-y-modelos)
+   - [6.3 Análisis Exploratorio de Datos (EDA)](#63-análisis-exploratorio-de-datos-eda)
+   - [6.4 Métricas del Modelo](#64-métricas-del-modelo)
+7. [DevOps y Automatización](#7-devops-y-automatización)
+8. [Métricas de Calidad](#8-métricas-de-calidad)
 
 ---
 
-# 1. 🌎 Visión General del Proyecto
+# 1. Visión General del Proyecto
 
-## ✈️ SmartTrip Planner
+## SmartTrip Planner
 
-**SmartTrip Planner** es una aplicación web diseñada para ayudar a los usuarios a planificar viajes de manera eficiente y personalizada.
+SmartTrip Planner es una aplicación web desarrollada por el equipo Modo Avión, cuyo objetivo es facilitar la planificación de viajes mediante la centralización de información relacionada con vuelos, alojamiento, actividades, mapas, presupuesto e itinerarios.
 
-La plataforma busca centralizar en un solo lugar la información necesaria para organizar un viaje, integrando datos relacionados con:
+La plataforma busca centralizar en un solo lugar la información necesaria para organizar un viaje, integrando diferentes servicios externos y teniendo en cuenta las preferencias proporcionadas por el usuario.
 
-- Vuelos.
-- Alojamiento.
-- Lugares y actividades.
-- Mapas y rutas.
-- Itinerarios.
-- Presupuesto.
-- Colaboradores.
-
-El sistema utiliza las preferencias proporcionadas por el usuario, como sus intereses, presupuesto y fechas disponibles, para facilitar la creación y organización de un itinerario personalizado.
-
----
-
-## 🔴 El Problema
+## El Problema
 
 Planear un viaje suele ser un proceso fragmentado y poco organizado.
 
@@ -60,7 +43,7 @@ Actualmente, un usuario puede necesitar utilizar diferentes plataformas para com
 - Hojas de cálculo o notas para controlar el presupuesto.
 - Diferentes aplicaciones para guardar la información del viaje.
 
-Esta fragmentación genera:
+Esta fragmentación puede generar:
 
 - Pérdida de tiempo.
 - Fatiga de decisión.
@@ -69,11 +52,9 @@ Esta fragmentación genera:
 - Dificultad para controlar el presupuesto.
 - Problemas para relacionar alojamiento, actividades y transporte.
 
----
+## Objetivo del Sistema
 
-## 🎯 Objetivo del Sistema
-
-El objetivo principal de SmartTrip Planner es **centralizar la información necesaria para planear un viaje en una sola plataforma**.
+El objetivo principal de SmartTrip Planner es centralizar la información necesaria para planear un viaje en una sola plataforma.
 
 El sistema busca permitir que el usuario pueda:
 
@@ -94,9 +75,7 @@ El sistema busca permitir que el usuario pueda:
 - Monitorear precios de vuelos.
 - Invitar colaboradores a sus viajes.
 
----
-
-## 📌 Alcance
+## Alcance
 
 El alcance inicial del sistema comprende las funcionalidades necesarias para gestionar un viaje desde su configuración hasta la consulta y organización del itinerario.
 
@@ -124,27 +103,23 @@ El alcance inicial del sistema comprende las funcionalidades necesarias para ges
 - Monitoreo de precios.
 - Colaboración en viajes.
 
----
+## Ideas Clave del Sistema
 
-# 💡 Ideas Clave del Sistema
-
-## 1. Itinerarios Inteligentes y Personalizados
+### 1. Itinerarios Inteligentes y Personalizados
 
 La aplicación toma diferentes variables proporcionadas por el usuario:
 
-- **Intereses:** cultura, gastronomía, aventura, relax, entre otros.
-- **Presupuesto:** límite económico disponible.
-- **Tiempo disponible:** fechas y duración del viaje.
+- Intereses.
+- Presupuesto.
+- Fechas y duración del viaje.
 
-Con base en estos datos, el sistema puede recomendar actividades y generar un itinerario que tenga en cuenta las restricciones definidas.
+Con base en estos datos, el sistema puede recomendar actividades y generar un itinerario teniendo en cuenta las restricciones definidas.
 
----
-
-## 2. Integración Estratégica de APIs
+### 2. Integración Estratégica de APIs
 
 SmartTrip Planner utiliza servicios externos para complementar las funcionalidades de mapas, vuelos y comunicación.
 
-### 🗺️ Google Maps API
+#### Google Maps API
 
 Se utilizará para:
 
@@ -155,7 +130,7 @@ Se utilizará para:
 - Estimación de tiempos de traslado.
 - Consulta de distancias.
 
-### ✈️ API de Vuelos
+#### API de Vuelos
 
 Se utilizará para consultar:
 
@@ -165,16 +140,14 @@ Se utilizará para consultar:
 - Horarios.
 - Precios.
 
-### 📧 Servicio de Correo
+#### Servicio de Correo
 
 Se utilizará para:
 
 - Enviar invitaciones a colaboradores.
 - Enviar notificaciones relacionadas con cambios de precios de vuelos.
 
----
-
-## 3. Centralización de Información
+### 3. Centralización de Información
 
 La aplicación funciona como un panel de control unificado donde el usuario puede consultar:
 
@@ -186,40 +159,34 @@ La aplicación funciona como un panel de control unificado donde el usuario pued
 - Sus lugares de interés.
 - Los tiempos de traslado.
 
----
-
-## 4. Eficiencia en la Toma de Decisiones
+### 4. Eficiencia en la Toma de Decisiones
 
 Al relacionar la información del viaje, el sistema busca reducir la cantidad de decisiones que el usuario debe tomar manualmente.
 
 Por ejemplo, al seleccionar un alojamiento, el sistema puede utilizar información geográfica para ayudar a determinar qué tan conveniente es su ubicación respecto a las actividades planeadas.
 
----
-
-## 👥 Stakeholders
+## Stakeholders
 
 | Stakeholder | Interés / Participación |
 |---|---|
-| **Usuarios viajeros** | Utilizar la plataforma para planificar y gestionar sus viajes. |
-| **Equipo de desarrollo** | Diseñar, desarrollar, probar y mantener el sistema. |
-| **Proveedores de APIs** | Proporcionar servicios externos de mapas, vuelos y comunicación. |
-| **Docentes / equipo académico** | Evaluar el proyecto y el cumplimiento de los objetivos del curso. |
+| Usuarios viajeros | Utilizar la plataforma para planificar y gestionar sus viajes. |
+| Equipo de desarrollo | Diseñar, desarrollar, probar y mantener el sistema. |
+| Proveedores de APIs | Proporcionar servicios externos de mapas, vuelos y comunicación. |
+| Docentes / equipo académico | Evaluar el proyecto y el cumplimiento de los objetivos del curso. |
 
 ---
 
-# 2. 📋 Gestión de Requerimientos
+# 2. Gestión de Requerimientos
 
-La gestión de requerimientos de SmartTrip Planner se realiza mediante **Historias de Usuario (HU)** y su correspondiente representación mediante **Casos de Uso (CU)**.
+La gestión de requerimientos de SmartTrip Planner se realiza mediante Historias de Usuario (HU) y su correspondiente representación mediante Casos de Uso (CU).
 
 Las Historias de Usuario representan las necesidades funcionales desde la perspectiva del usuario, mientras que los Casos de Uso permiten representar las interacciones entre los actores y el sistema.
 
----
+## 2.1 Casos de Uso / Historias de Usuario
 
-# 2.1 📖 Casos de Uso / Historias de Usuario
+### Actores
 
-## Actores
-
-### 👤 Usuario
+#### Usuario
 
 Es el actor principal del sistema.
 
@@ -236,7 +203,7 @@ Puede:
 - Controlar presupuesto.
 - Compartir viajes.
 
-### 🗺️ Google Maps API
+#### Google Maps API
 
 Servicio externo utilizado para:
 
@@ -246,7 +213,7 @@ Servicio externo utilizado para:
 - Obtener tiempos de traslado.
 - Consultar distancias.
 
-### ✈️ API de Vuelos
+#### API de Vuelos
 
 Servicio externo utilizado para:
 
@@ -254,38 +221,34 @@ Servicio externo utilizado para:
 - Consultar precios.
 - Obtener información de vuelos registrados.
 
-### 📧 Servicio de Correo
+#### Servicio de Correo
 
 Servicio externo utilizado para:
 
 - Enviar notificaciones de cambios de precios.
 - Enviar invitaciones a colaboradores.
 
----
+## Diagrama de Casos de Uso
 
-# Diagrama de Casos de Uso
-
-El sistema se representa mediante **22 casos de uso**, correspondientes a las **22 Historias de Usuario** definidas para el proyecto.
+El sistema se representa mediante 22 casos de uso, correspondientes a las 22 Historias de Usuario definidas para el proyecto.
 
 Los casos de uso se encuentran organizados mediante los siguientes paquetes:
 
-- **Autenticación**
-- **Gestión del Viaje**
-- **Gestión del Itinerario**
-- **Actividades y Presupuesto**
-- **Alojamiento**
-- **Mapas y Ubicaciones**
-- **Vuelos**
-- **Colaboración**
-- **Panel**
+- Autenticación.
+- Gestión del Viaje.
+- Gestión del Itinerario.
+- Actividades y Presupuesto.
+- Alojamiento.
+- Mapas y Ubicaciones.
+- Vuelos.
+- Colaboración.
+- Panel.
 
 ### Diagrama
 
-<img width="1500" height="811" alt="CASOS DE USO PROYECTO" src="https://github.com/user-attachments/assets/8813ea00-76f1-4a9a-af16-f488fd5232e2" />
+<img width="1500" height="811" alt="Diagrama de Casos de Uso" src="https://github.com/user-attachments/assets/8813ea00-76f1-4a9a-af16-f488fd5232e2" />
 
----
-
-# Trazabilidad entre Historias de Usuario y Casos de Uso
+## Trazabilidad entre Historias de Usuario y Casos de Uso
 
 | HU | Historia de Usuario | Caso de Uso |
 |---|---|---|
@@ -314,13 +277,11 @@ Los casos de uso se encuentran organizados mediante los siguientes paquetes:
 
 ---
 
-# CU-001 — Registrarse
+## CU-001 — Registrarse
 
 **Historia de Usuario:** HU-001
 
-### Actor
-
-Usuario.
+**Actor:** Usuario
 
 ### Descripción
 
@@ -341,13 +302,11 @@ Permite que un usuario que no posee una cuenta cree una cuenta proporcionando su
 
 ---
 
-# CU-002 — Iniciar sesión
+## CU-002 — Iniciar sesión
 
 **Historia de Usuario:** HU-002
 
-### Actor
-
-Usuario.
+**Actor:** Usuario
 
 ### Descripción
 
@@ -368,13 +327,11 @@ Permite a un usuario registrado acceder a su cuenta.
 
 ---
 
-# CU-003 — Crear un viaje
+## CU-003 — Crear un viaje
 
 **Historia de Usuario:** HU-003
 
-### Actor
-
-Usuario.
+**Actor:** Usuario
 
 ### Descripción
 
@@ -395,13 +352,11 @@ Permite crear un nuevo viaje especificando destino, fechas, presupuesto e intere
 
 ---
 
-# CU-004 — Visualizar el itinerario
+## CU-004 — Visualizar el itinerario
 
 **Historia de Usuario:** HU-004
 
-### Actor
-
-Usuario.
+**Actor:** Usuario
 
 ### Descripción
 
@@ -419,13 +374,11 @@ Permite visualizar la estructura del itinerario organizada según los días del 
 
 ---
 
-# CU-005 — Filtrar actividades por fechas
+## CU-005 — Filtrar actividades por fechas
 
 **Historia de Usuario:** HU-005
 
-### Actor
-
-Usuario.
+**Actor:** Usuario
 
 ### Descripción
 
@@ -443,13 +396,11 @@ Permite mostrar únicamente actividades disponibles durante las fechas del viaje
 
 ---
 
-# CU-006 — Recomendar actividades por intereses
+## CU-006 — Recomendar actividades por intereses
 
 **Historia de Usuario:** HU-006
 
-### Actor
-
-Usuario.
+**Actor:** Usuario
 
 ### Descripción
 
@@ -468,13 +419,11 @@ Permite recomendar actividades que coincidan con los intereses seleccionados.
 
 ---
 
-# CU-007 — Controlar presupuesto
+## CU-007 — Controlar presupuesto
 
 **Historia de Usuario:** HU-007
 
-### Actor
-
-Usuario.
+**Actor:** Usuario
 
 ### Descripción
 
@@ -494,13 +443,11 @@ Permite controlar el costo acumulado de las actividades frente al presupuesto de
 
 ---
 
-# CU-008 — Generar itinerario automáticamente
+## CU-008 — Generar itinerario automáticamente
 
 **Historia de Usuario:** HU-008
 
-### Actor
-
-Usuario.
+**Actor:** Usuario
 
 ### Descripción
 
@@ -521,13 +468,11 @@ Permite generar automáticamente un itinerario teniendo en cuenta fechas, intere
 
 ---
 
-# CU-009 — Consultar lugares en el mapa
+## CU-009 — Consultar lugares en el mapa
 
 **Historia de Usuario:** HU-009
 
-### Actores
-
-Usuario / Google Maps API.
+**Actores:** Usuario / Google Maps API
 
 ### Descripción
 
@@ -546,13 +491,11 @@ Permite visualizar destinos y lugares recomendados en un mapa.
 
 ---
 
-# CU-010 — Calcular tiempos de traslado
+## CU-010 — Calcular tiempos de traslado
 
 **Historia de Usuario:** HU-010
 
-### Actores
-
-Usuario / Google Maps API.
+**Actores:** Usuario / Google Maps API
 
 ### Descripción
 
@@ -572,13 +515,11 @@ Permite conocer el tiempo estimado de traslado entre actividades consecutivas.
 
 ---
 
-# CU-011 — Buscar y seleccionar alojamiento
+## CU-011 — Buscar y seleccionar alojamiento
 
 **Historia de Usuario:** HU-011
 
-### Actores
-
-Usuario / Google Maps API.
+**Actores:** Usuario / Google Maps API
 
 ### Descripción
 
@@ -599,13 +540,11 @@ Permite buscar y seleccionar el alojamiento principal del itinerario.
 
 ---
 
-# CU-012 — Definir preferencias de viaje
+## CU-012 — Definir preferencias de viaje
 
 **Historia de Usuario:** HU-012
 
-### Actor
-
-Usuario.
+**Actor:** Usuario
 
 ### Descripción
 
@@ -626,13 +565,11 @@ Permite definir la información base del viaje.
 
 ---
 
-# CU-013 — Visualizar panel de control unificado
+## CU-013 — Visualizar panel de control unificado
 
 **Historia de Usuario:** HU-013
 
-### Actor
-
-Usuario.
+**Actor:** Usuario
 
 ### Descripción
 
@@ -657,13 +594,11 @@ El panel integra:
 
 ---
 
-# CU-014 — Consultar vuelos
+## CU-014 — Consultar vuelos
 
 **Historia de Usuario:** HU-014
 
-### Actores
-
-Usuario / API de Vuelos.
+**Actores:** Usuario / API de Vuelos
 
 ### Descripción
 
@@ -682,13 +617,11 @@ Permite consultar opciones de vuelo según origen, destino y fechas.
 
 ---
 
-# CU-015 — Guardar y consultar itinerarios
+## CU-015 — Guardar y consultar itinerarios
 
 **Historia de Usuario:** HU-015
 
-### Actor
-
-Usuario.
+**Actor:** Usuario
 
 ### Descripción
 
@@ -708,13 +641,11 @@ Permite guardar itinerarios asociados a una cuenta para consultarlos posteriorme
 
 ---
 
-# CU-016 — Visualizar costo acumulado
+## CU-016 — Visualizar costo acumulado
 
 **Historia de Usuario:** HU-016
 
-### Actor
-
-Usuario.
+**Actor:** Usuario
 
 ### Descripción
 
@@ -732,13 +663,11 @@ El sistema calcula el porcentaje del presupuesto utilizado.
 
 ---
 
-# CU-017 — Reordenar actividades
+## CU-017 — Reordenar actividades
 
 **Historia de Usuario:** HU-017
 
-### Actor
-
-Usuario.
+**Actor:** Usuario
 
 ### Descripción
 
@@ -758,13 +687,11 @@ Permite modificar el orden de las actividades dentro de un mismo día mediante a
 
 ---
 
-# CU-018 — Verificar conectividad del hotel
+## CU-018 — Verificar conectividad del hotel
 
 **Historia de Usuario:** HU-018
 
-### Actores
-
-Usuario / Google Maps API.
+**Actores:** Usuario / Google Maps API
 
 ### Descripción
 
@@ -778,13 +705,11 @@ Permite visualizar gráficamente la distancia entre el alojamiento y las activid
 
 ---
 
-# CU-019 — Exportar itinerario a PDF
+## CU-019 — Exportar itinerario a PDF
 
 **Historia de Usuario:** HU-019
 
-### Actor
-
-Usuario.
+**Actor:** Usuario
 
 ### Descripción
 
@@ -808,13 +733,11 @@ El PDF debe contener:
 
 ---
 
-# CU-020 — Monitorear precios de vuelos
+## CU-020 — Monitorear precios de vuelos
 
 **Historia de Usuario:** HU-020
 
-### Actores
-
-Usuario / API de Vuelos / Servicio de Correo.
+**Actores:** Usuario / API de Vuelos / Servicio de Correo
 
 ### Descripción
 
@@ -822,7 +745,7 @@ Permite monitorear el precio de un vuelo registrado y enviar una alerta cuando d
 
 ### Regla de negocio
 
-Una disminución de al menos **10 %** genera una notificación.
+Una disminución de al menos 10 % genera una notificación.
 
 ### Criterios de aceptación
 
@@ -831,13 +754,11 @@ Una disminución de al menos **10 %** genera una notificación.
 
 ---
 
-# CU-021 — Invitar colaboradores al viaje
+## CU-021 — Invitar colaboradores al viaje
 
 **Historia de Usuario:** HU-021
 
-### Actores
-
-Usuario / Servicio de Correo.
+**Actores:** Usuario / Servicio de Correo
 
 ### Descripción
 
@@ -868,13 +789,11 @@ Puede consultar información, pero no puede reordenar ni eliminar actividades.
 
 ---
 
-# CU-022 — Guardar un alojamiento
+## CU-022 — Guardar un alojamiento
 
 **Historia de Usuario:** HU-022
 
-### Actor
-
-Usuario / Google Maps API.
+**Actores:** Usuario / Google Maps API
 
 ### Descripción
 
@@ -892,42 +811,3 @@ Permite guardar el alojamiento principal del itinerario.
 - Si ya existe un alojamiento, el nuevo reemplaza al anterior.
 
 ---
-
-# 3. 🏗️ Arquitectura y Diseño
-
-## 3.1 Arquitectura General
-
-SmartTrip Planner se plantea utilizando una arquitectura separada por capas, donde el frontend se comunica con el backend mediante servicios HTTP.
-
-```text
-                    ┌──────────────────────┐
-                    │       USUARIO        │
-                    └──────────┬───────────┘
-                               │
-                               ▼
-                    ┌──────────────────────┐
-                    │       FRONTEND       │
-                    │    React + Vite      │
-                    └──────────┬───────────┘
-                               │
-                          HTTP / REST
-                               │
-                               ▼
-                    ┌──────────────────────┐
-                    │       BACKEND        │
-                    │ Java + Spring Boot   │
-                    └──────┬───────┬───────┘
-                           │       │
-              ┌────────────┘       └──────────────┐
-              ▼                                   ▼
-    ┌──────────────────┐              ┌────────────────────┐
-    │    ORACLE DB     │              │ SERVICIOS EXTERNOS │
-    │                  │              │                    │
-    │ Usuarios         │              │ Google Maps API    │
-    │ Viajes           │              │ API de Vuelos      │
-    │ Itinerarios      │              │ Servicio de Correo │
-    │ Actividades      │              │                    │
-    │ Vuelos           │              └────────────────────┘
-    │ Alojamiento      │
-    │ Colaboradores    │
-    └──────────────────┘
