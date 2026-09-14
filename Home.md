@@ -8,11 +8,18 @@
 
 # 📑 Índice de Contenidos
 
-1. [Visión General del Proyecto](#1-visión-general-del-proyecto)
-2. [Gestión de Requerimientos](#2-gestión-de-requerimientos)
+1. [🌎 Visión General del Proyecto](#1-🌎-visión-general-del-proyecto)
+2. [📋 Gestión de Requerimientos](#2-gestión-de-requerimientos)
    - [2.1 Casos de Uso / Historias de Usuario](#21-casos-de-uso--historias-de-usuario)
-3. [Arquitectura y Diseño](#3-arquitectura-y-diseño)
-4. [Componentes y Tecnologías](#4-componentes-y-tecnologías)
+3. [🏗️ Arquitectura y Diseño](#3-🏗️-arquitectura-y-diseño)
+   - [3.1 Arquitectura General](#31-arquitectura-general)
+   - [3.2 Arquitectura por Capas](#32-arquitectura-por-capas)
+   - [3.3 Flujo de Comunicación](#33-flujo-de-comunicación)
+   - [3.4 Componentes Principales](#34-componentes-principales)
+   - [3.5 Integración con Servicios Externos](#35-integración-con-servicios-externos)
+   - [3.6 Organización del Backend](#36-organización-del-backend)
+   - [3.7 Principios de Diseño](#37-principios-de-diseño)
+4. [🛠️ Componentes y Tecnologías](#4-🛠️-componentes-y-tecnologías)
    - [4.1 Frontend](#41-frontend)
    - [4.2 Backend](#42-backend)
    - [4.3 Base de Datos](#43-base-de-datos)
@@ -28,19 +35,19 @@
 
 La plataforma busca centralizar en un solo lugar la información necesaria para organizar un viaje, integrando datos relacionados con:
 
--  Vuelos.
--  Alojamiento.
--  Lugares y actividades.
--  Mapas y rutas.
--  Itinerarios.
--  Presupuesto.
--  Colaboradores.
+- Vuelos.
+- Alojamiento.
+- Lugares y actividades.
+- Mapas y rutas.
+- Itinerarios.
+- Presupuesto.
+- Colaboradores.
 
 El sistema utiliza las preferencias proporcionadas por el usuario, como sus intereses, presupuesto y fechas disponibles, para facilitar la creación y organización de un itinerario personalizado.
 
 ---
 
-##  El Problema
+## 🔴 El Problema
 
 Planear un viaje suele ser un proceso fragmentado y poco organizado.
 
@@ -64,7 +71,7 @@ Esta fragmentación genera:
 
 ---
 
-##  Objetivo del Sistema
+## 🎯 Objetivo del Sistema
 
 El objetivo principal de SmartTrip Planner es **centralizar la información necesaria para planear un viaje en una sola plataforma**.
 
@@ -89,7 +96,7 @@ El sistema busca permitir que el usuario pueda:
 
 ---
 
-##  Alcance
+## 📌 Alcance
 
 El alcance inicial del sistema comprende las funcionalidades necesarias para gestionar un viaje desde su configuración hasta la consulta y organización del itinerario.
 
@@ -119,9 +126,9 @@ El alcance inicial del sistema comprende las funcionalidades necesarias para ges
 
 ---
 
-## 💡 Ideas Clave del Sistema
+# 💡 Ideas Clave del Sistema
 
-### 1.  Itinerarios Inteligentes y Personalizados
+## 1. Itinerarios Inteligentes y Personalizados
 
 La aplicación toma diferentes variables proporcionadas por el usuario:
 
@@ -133,11 +140,11 @@ Con base en estos datos, el sistema puede recomendar actividades y generar un it
 
 ---
 
-### 2.  Integración Estratégica de APIs
+## 2. Integración Estratégica de APIs
 
-SmartTrip Planner utiliza servicios externos para obtener información relacionada con mapas y vuelos.
+SmartTrip Planner utiliza servicios externos para complementar las funcionalidades de mapas, vuelos y comunicación.
 
-#### Google Maps API
+### 🗺️ Google Maps API
 
 Se utilizará para:
 
@@ -148,7 +155,7 @@ Se utilizará para:
 - Estimación de tiempos de traslado.
 - Consulta de distancias.
 
-#### API de Vuelos
+### ✈️ API de Vuelos
 
 Se utilizará para consultar:
 
@@ -158,9 +165,16 @@ Se utilizará para consultar:
 - Horarios.
 - Precios.
 
+### 📧 Servicio de Correo
+
+Se utilizará para:
+
+- Enviar invitaciones a colaboradores.
+- Enviar notificaciones relacionadas con cambios de precios de vuelos.
+
 ---
 
-### 3.  Centralización de Información
+## 3. Centralización de Información
 
 La aplicación funciona como un panel de control unificado donde el usuario puede consultar:
 
@@ -174,7 +188,7 @@ La aplicación funciona como un panel de control unificado donde el usuario pued
 
 ---
 
-### 4.  Eficiencia en la Toma de Decisiones
+## 4. Eficiencia en la Toma de Decisiones
 
 Al relacionar la información del viaje, el sistema busca reducir la cantidad de decisiones que el usuario debe tomar manualmente.
 
@@ -182,7 +196,7 @@ Por ejemplo, al seleccionar un alojamiento, el sistema puede utilizar informaci�
 
 ---
 
-##  Stakeholders
+## 👥 Stakeholders
 
 | Stakeholder | Interés / Participación |
 |---|---|
@@ -193,7 +207,7 @@ Por ejemplo, al seleccionar un alojamiento, el sistema puede utilizar informaci�
 
 ---
 
-# 2. Gestión de Requerimientos
+# 2. 📋 Gestión de Requerimientos
 
 La gestión de requerimientos de SmartTrip Planner se realiza mediante **Historias de Usuario (HU)** y su correspondiente representación mediante **Casos de Uso (CU)**.
 
@@ -201,11 +215,11 @@ Las Historias de Usuario representan las necesidades funcionales desde la perspe
 
 ---
 
-# 2.1  Casos de Uso / Historias de Usuario
+# 2.1 📖 Casos de Uso / Historias de Usuario
 
-##  Actores
+## Actores
 
-### Usuario
+### 👤 Usuario
 
 Es el actor principal del sistema.
 
@@ -222,7 +236,7 @@ Puede:
 - Controlar presupuesto.
 - Compartir viajes.
 
-### Google Maps API
+### 🗺️ Google Maps API
 
 Servicio externo utilizado para:
 
@@ -232,7 +246,7 @@ Servicio externo utilizado para:
 - Obtener tiempos de traslado.
 - Consultar distancias.
 
-### API de Vuelos
+### ✈️ API de Vuelos
 
 Servicio externo utilizado para:
 
@@ -240,7 +254,7 @@ Servicio externo utilizado para:
 - Consultar precios.
 - Obtener información de vuelos registrados.
 
-### Servicio de Correo
+### 📧 Servicio de Correo
 
 Servicio externo utilizado para:
 
@@ -249,56 +263,58 @@ Servicio externo utilizado para:
 
 ---
 
-#  Diagrama de Casos de Uso
+# Diagrama de Casos de Uso
 
-El sistema se representa mediante 22 casos de uso correspondientes a las 22 Historias de Usuario definidas.
+El sistema se representa mediante **22 casos de uso**, correspondientes a las **22 Historias de Usuario** definidas para el proyecto.
 
 Los casos de uso se encuentran organizados mediante los siguientes paquetes:
 
 - **Autenticación**
-- **Gestión del viaje**
-- **Gestión del itinerario**
-- **Actividades y presupuesto**
+- **Gestión del Viaje**
+- **Gestión del Itinerario**
+- **Actividades y Presupuesto**
 - **Alojamiento**
-- **Mapas y ubicaciones**
+- **Mapas y Ubicaciones**
 - **Vuelos**
 - **Colaboración**
 - **Panel**
 
 ### Diagrama
+
 <img width="1500" height="811" alt="CASOS DE USO PROYECTO" src="https://github.com/user-attachments/assets/8813ea00-76f1-4a9a-af16-f488fd5232e2" />
+
 ---
 
-#  Trazabilidad entre Historias de Usuario y Casos de Uso
+# Trazabilidad entre Historias de Usuario y Casos de Uso
 
 | HU | Historia de Usuario | Caso de Uso |
 |---|---|---|
-| HU-001 | Registro de usuario | CU-001 Registrarse |
-| HU-002 | Inicio de sesión | CU-002 Iniciar sesión |
-| HU-003 | Crear un viaje | CU-003 Crear un viaje |
-| HU-004 | Visualización del itinerario | CU-004 Visualizar el itinerario |
-| HU-005 | Filtro de fechas | CU-005 Filtrar actividades por fechas |
-| HU-006 | Sistema de recomendación simple | CU-006 Recomendar actividades por intereses |
-| HU-007 | Control de presupuesto | CU-007 Controlar presupuesto |
-| HU-008 | Generación automática del itinerario | CU-008 Generar itinerario automáticamente |
-| HU-009 | Consultar lugares en el mapa | CU-009 Consultar lugares en el mapa |
-| HU-010 | Calcular tiempos de traslado | CU-010 Calcular tiempos de traslado |
-| HU-011 | Buscar y seleccionar alojamiento | CU-011 Buscar y seleccionar alojamiento |
-| HU-012 | Definir preferencias de viaje | CU-012 Definir preferencias de viaje |
-| HU-013 | Visualizar panel de control unificado | CU-013 Visualizar panel de control unificado |
-| HU-014 | Consultar vuelos | CU-014 Consultar vuelos |
-| HU-015 | Guardar y consultar itinerarios | CU-015 Guardar y consultar itinerarios |
-| HU-016 | Visualizar costo acumulado | CU-016 Visualizar costo acumulado |
-| HU-017 | Reordenar actividades | CU-017 Reordenar actividades |
-| HU-018 | Verificar conectividad del hotel | CU-018 Verificar conectividad del hotel |
-| HU-019 | Exportar itinerario a PDF | CU-019 Exportar itinerario a PDF |
-| HU-020 | Monitorear precios de vuelos | CU-020 Monitorear precios de vuelos |
-| HU-021 | Invitar colaboradores al viaje | CU-021 Invitar colaboradores al viaje |
-| HU-022 | Guardar un alojamiento | CU-022 Guardar un alojamiento |
+| HU-001 | Registro de usuario | CU-001 — Registrarse |
+| HU-002 | Inicio de sesión | CU-002 — Iniciar sesión |
+| HU-003 | Crear un viaje | CU-003 — Crear un viaje |
+| HU-004 | Visualización del itinerario | CU-004 — Visualizar el itinerario |
+| HU-005 | Filtro de fechas | CU-005 — Filtrar actividades por fechas |
+| HU-006 | Sistema de recomendación simple | CU-006 — Recomendar actividades por intereses |
+| HU-007 | Control de presupuesto | CU-007 — Controlar presupuesto |
+| HU-008 | Generación automática del itinerario | CU-008 — Generar itinerario automáticamente |
+| HU-009 | Consultar lugares en el mapa | CU-009 — Consultar lugares en el mapa |
+| HU-010 | Calcular tiempos de traslado | CU-010 — Calcular tiempos de traslado |
+| HU-011 | Buscar y seleccionar alojamiento | CU-011 — Buscar y seleccionar alojamiento |
+| HU-012 | Definir preferencias de viaje | CU-012 — Definir preferencias de viaje |
+| HU-013 | Visualizar panel de control unificado | CU-013 — Visualizar panel de control unificado |
+| HU-014 | Consultar vuelos | CU-014 — Consultar vuelos |
+| HU-015 | Guardar y consultar itinerarios | CU-015 — Guardar y consultar itinerarios |
+| HU-016 | Visualizar costo acumulado | CU-016 — Visualizar costo acumulado |
+| HU-017 | Reordenar actividades | CU-017 — Reordenar actividades |
+| HU-018 | Verificar conectividad del hotel | CU-018 — Verificar conectividad del hotel |
+| HU-019 | Exportar itinerario a PDF | CU-019 — Exportar itinerario a PDF |
+| HU-020 | Monitorear precios de vuelos | CU-020 — Monitorear precios de vuelos |
+| HU-021 | Invitar colaboradores al viaje | CU-021 — Invitar colaboradores al viaje |
+| HU-022 | Guardar un alojamiento | CU-022 — Guardar un alojamiento |
 
 ---
 
-#  CU-001 — Registrarse
+# CU-001 — Registrarse
 
 **Historia de Usuario:** HU-001
 
@@ -403,7 +419,7 @@ Permite visualizar la estructura del itinerario organizada según los días del 
 
 ---
 
-#  CU-005 — Filtrar actividades por fechas
+# CU-005 — Filtrar actividades por fechas
 
 **Historia de Usuario:** HU-005
 
@@ -452,7 +468,7 @@ Permite recomendar actividades que coincidan con los intereses seleccionados.
 
 ---
 
-#  CU-007 — Controlar presupuesto
+# CU-007 — Controlar presupuesto
 
 **Historia de Usuario:** HU-007
 
@@ -478,7 +494,7 @@ Permite controlar el costo acumulado de las actividades frente al presupuesto de
 
 ---
 
-#  CU-008 — Generar itinerario automáticamente
+# CU-008 — Generar itinerario automáticamente
 
 **Historia de Usuario:** HU-008
 
@@ -505,7 +521,7 @@ Permite generar automáticamente un itinerario teniendo en cuenta fechas, intere
 
 ---
 
-#  CU-009 — Consultar lugares en el mapa
+# CU-009 — Consultar lugares en el mapa
 
 **Historia de Usuario:** HU-009
 
@@ -530,7 +546,7 @@ Permite visualizar destinos y lugares recomendados en un mapa.
 
 ---
 
-#  CU-010 — Calcular tiempos de traslado
+# CU-010 — Calcular tiempos de traslado
 
 **Historia de Usuario:** HU-010
 
@@ -556,7 +572,7 @@ Permite conocer el tiempo estimado de traslado entre actividades consecutivas.
 
 ---
 
-#  CU-011 — Buscar y seleccionar alojamiento
+# CU-011 — Buscar y seleccionar alojamiento
 
 **Historia de Usuario:** HU-011
 
@@ -583,7 +599,7 @@ Permite buscar y seleccionar el alojamiento principal del itinerario.
 
 ---
 
-#  CU-012 — Definir preferencias de viaje
+# CU-012 — Definir preferencias de viaje
 
 **Historia de Usuario:** HU-012
 
@@ -610,7 +626,7 @@ Permite definir la información base del viaje.
 
 ---
 
-#  CU-013 — Visualizar panel de control unificado
+# CU-013 — Visualizar panel de control unificado
 
 **Historia de Usuario:** HU-013
 
@@ -641,7 +657,7 @@ El panel integra:
 
 ---
 
-#  CU-014 — Consultar vuelos
+# CU-014 — Consultar vuelos
 
 **Historia de Usuario:** HU-014
 
@@ -666,7 +682,7 @@ Permite consultar opciones de vuelo según origen, destino y fechas.
 
 ---
 
-#  CU-015 — Guardar y consultar itinerarios
+# CU-015 — Guardar y consultar itinerarios
 
 **Historia de Usuario:** HU-015
 
@@ -692,7 +708,7 @@ Permite guardar itinerarios asociados a una cuenta para consultarlos posteriorme
 
 ---
 
-#  CU-016 — Visualizar costo acumulado
+# CU-016 — Visualizar costo acumulado
 
 **Historia de Usuario:** HU-016
 
@@ -716,7 +732,7 @@ El sistema calcula el porcentaje del presupuesto utilizado.
 
 ---
 
-#  CU-017 — Reordenar actividades
+# CU-017 — Reordenar actividades
 
 **Historia de Usuario:** HU-017
 
@@ -742,7 +758,7 @@ Permite modificar el orden de las actividades dentro de un mismo día mediante a
 
 ---
 
-#  CU-018 — Verificar conectividad del hotel
+# CU-018 — Verificar conectividad del hotel
 
 **Historia de Usuario:** HU-018
 
@@ -762,7 +778,7 @@ Permite visualizar gráficamente la distancia entre el alojamiento y las activid
 
 ---
 
-#  CU-019 — Exportar itinerario a PDF
+# CU-019 — Exportar itinerario a PDF
 
 **Historia de Usuario:** HU-019
 
@@ -792,7 +808,7 @@ El PDF debe contener:
 
 ---
 
-#  CU-020 — Monitorear precios de vuelos
+# CU-020 — Monitorear precios de vuelos
 
 **Historia de Usuario:** HU-020
 
@@ -815,7 +831,7 @@ Una disminución de al menos **10 %** genera una notificación.
 
 ---
 
-#  CU-021 — Invitar colaboradores al viaje
+# CU-021 — Invitar colaboradores al viaje
 
 **Historia de Usuario:** HU-021
 
@@ -852,7 +868,7 @@ Puede consultar información, pero no puede reordenar ni eliminar actividades.
 
 ---
 
-#  CU-022 — Guardar un alojamiento
+# CU-022 — Guardar un alojamiento
 
 **Historia de Usuario:** HU-022
 
@@ -877,11 +893,11 @@ Permite guardar el alojamiento principal del itinerario.
 
 ---
 
-# 3. Arquitectura y Diseño
+# 3. 🏗️ Arquitectura y Diseño
 
 ## 3.1 Arquitectura General
 
-SmartTrip Planner se plantea utilizando una arquitectura separada por capas, donde el frontend se comunica con un backend mediante servicios HTTP.
+SmartTrip Planner se plantea utilizando una arquitectura separada por capas, donde el frontend se comunica con el backend mediante servicios HTTP.
 
 ```text
                     ┌──────────────────────┐
@@ -894,7 +910,7 @@ SmartTrip Planner se plantea utilizando una arquitectura separada por capas, don
                     │    React + Vite      │
                     └──────────┬───────────┘
                                │
-                          HTTP / API
+                          HTTP / REST
                                │
                                ▼
                     ┌──────────────────────┐
@@ -908,7 +924,7 @@ SmartTrip Planner se plantea utilizando una arquitectura separada por capas, don
     │    ORACLE DB     │              │ SERVICIOS EXTERNOS │
     │                  │              │                    │
     │ Usuarios         │              │ Google Maps API    │
-    │ Viajes           │              │ API de Vuelos     │
+    │ Viajes           │              │ API de Vuelos      │
     │ Itinerarios      │              │ Servicio de Correo │
     │ Actividades      │              │                    │
     │ Vuelos           │              └────────────────────┘
