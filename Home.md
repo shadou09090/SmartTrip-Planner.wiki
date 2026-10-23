@@ -12,14 +12,6 @@
    - [4.3 Base de Datos](#43-base-de-datos)
    - [4.4 Automatización](#44-automatización)
 5. [Diagramas del Sistema](#5-diagramas-del-sistema)
-6. [Modelo de Inteligencia Artificial](#6-modelo-de-inteligencia-artificial)
-   - [6.1 Fuente de Datos](#61-fuente-de-datos)
-   - [6.2 Librerías y Modelos](#62-librerías-y-modelos)
-   - [6.3 Análisis Exploratorio de Datos (EDA)](#63-análisis-exploratorio-de-datos-eda)
-   - [6.4 Métricas del Modelo](#64-métricas-del-modelo)
-7. [DevOps y Automatización](#7-devops-y-automatización)
-8. [Métricas de Calidad](#8-métricas-de-calidad)
-
 ---
 
 # 1. Visión General del Proyecto
