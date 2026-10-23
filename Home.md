@@ -246,7 +246,7 @@ Los casos de uso se encuentran organizados mediante los siguientes paquetes:
 
 ### Diagrama
 
-<img width="1500" height="811" alt="Diagrama de Casos de Uso" src="https://github.com/user-attachments/assets/8813ea00-76f1-4a9a-af16-f488fd5232e2" />
+![alt](url)
 
 ## Trazabilidad entre Historias de Usuario y Casos de Uso
 
@@ -810,4 +810,284 @@ Permite guardar el alojamiento principal del itinerario.
 - Sus coordenadas se utilizan para calcular traslados.
 - Si ya existe un alojamiento, el nuevo reemplaza al anterior.
 
----
+# 3. Arquitectura y Diseño
+
+## 3.1. Estilo arquitectónico
+
+SmartTrip Planner utiliza una arquitectura cliente-servidor organizada en capas, que permite separar las responsabilidades de la interfaz de usuario, la lógica de negocio, el acceso a los datos y la persistencia de la información.
+
+La arquitectura contempla los siguientes componentes principales:
+
+- **Frontend:** desarrollado con React 18 y Vite, permite la interacción entre los usuarios y la aplicación.
+- **Controladores:** reciben las solicitudes del frontend y coordinan las operaciones del backend.
+- **Servicios:** gestionan la lógica de negocio relacionada con las funcionalidades del sistema.
+- **Repositorios:** permiten consultar y almacenar la información en la base de datos.
+- **Modelo de entidades:** representa los objetos principales del sistema, como usuarios, viajes, actividades e itinerarios.
+- **Base de datos:** Oracle Database almacena y relaciona la información del sistema.
+- **Seguridad:** contempla los mecanismos necesarios para controlar el acceso a los recursos de la aplicación.
+
+La comunicación entre el frontend y el backend se plantea mediante solicitudes HTTP e intercambio de información en formato JSON. El backend procesa las solicitudes y se comunica con Oracle Database para consultar o persistir la información correspondiente.
+
+### Diagrama de arquitectura
+
+<img width="1536" height="1024" alt="Arquitectura SmartTrip" src="https://github.com/user-attachments/assets/f2fcaf08-99f1-4051-95fa-c2035953996b" />
+
+## 3.2. Justificación de la arquitectura
+
+La arquitectura por capas permite organizar SmartTrip Planner de forma modular, facilitando su desarrollo, mantenimiento y evolución.
+
+Su elección se justifica por los siguientes aspectos:
+
+- **Separación de responsabilidades:** cada componente cumple una función específica.
+- **Mantenibilidad:** facilita modificar una parte del sistema sin afectar necesariamente a las demás.
+- **Reutilización:** permite compartir componentes y operaciones entre diferentes funcionalidades.
+- **Organización del código:** facilita identificar dónde se reciben las solicitudes, dónde se procesa la información y dónde se almacenan los datos.
+- **Integridad de la información:** Oracle Database permite establecer relaciones y restricciones para mantener la consistencia de los registros.
+- **Trabajo colaborativo:** la separación entre frontend, backend y base de datos facilita la distribución de responsabilidades dentro del equipo.
+
+## 3.3. Patrones de diseño
+
+Para SmartTrip Planner se consideran tres patrones de diseño: **MVC, Factory Method y Observer**. Estos patrones permiten organizar las responsabilidades del software y definir formas estructuradas de interacción entre sus componentes.
+
+### 3.3.1. MVC (Model-View-Controller)
+
+MVC es un patrón arquitectónico que divide las responsabilidades de una aplicación en tres elementos:
+
+- **Model:** representa los datos y las entidades del sistema.
+- **View:** corresponde a la interfaz que permite la interacción con el usuario.
+- **Controller:** recibe las solicitudes y coordina las operaciones correspondientes.
+
+En SmartTrip Planner, MVC permite organizar la presentación de la información, la representación de los datos y el procesamiento de las solicitudes, favoreciendo la separación de responsabilidades.
+
+### 3.3.2. Factory Method
+
+Factory Method es un patrón creacional que permite delegar la creación de objetos a métodos especializados, evitando que el código cliente dependa directamente de una implementación concreta.
+
+En SmartTrip Planner, el patrón se contempla para organizar la creación de objetos y facilitar la incorporación de diferentes implementaciones cuando sea necesario. Su aplicación específica se representa en el diagrama de patrones de diseño elaborado por el equipo.
+
+### 3.3.3. Observer
+
+Observer es un patrón de comportamiento que permite notificar a diferentes componentes cuando ocurre un cambio o evento relevante.
+
+En SmartTrip Planner, este patrón se contempla para facilitar la comunicación entre componentes que necesitan reaccionar ante un mismo evento, reduciendo la dependencia directa entre ellos. Su aplicación específica se representa en el diagrama de patrones de diseño del sistema.
+
+## 3.4. Separación de capas
+
+La separación de capas permite comprender cómo se distribuyen las responsabilidades dentro de SmartTrip Planner.
+
+| Capa | Responsabilidad |
+|---|---|
+| Presentación | Mostrar la interfaz y gestionar la interacción con el usuario. |
+| Controladores | Recibir las solicitudes HTTP y coordinar las operaciones correspondientes. |
+| Servicios | Organizar y ejecutar la lógica de negocio. |
+| Repositorios | Gestionar el acceso a los datos persistidos. |
+| Modelo y entidades | Representar la información y los objetos principales del sistema. |
+| Seguridad | Contemplar los mecanismos de autenticación y control de acceso. |
+| Persistencia | Almacenar y relacionar la información en Oracle Database. |
+
+# 4. Implementación del Sistema
+
+## 4.1. Frontend
+
+El frontend de SmartTrip Planner constituye la capa de presentación y permite que los usuarios interactúen con las funcionalidades de planificación de viajes.
+
+Está desarrollado con **React 18 y Vite**. Su estructura busca organizar los componentes de la interfaz y facilitar el mantenimiento y la evolución de la aplicación.
+
+Entre sus responsabilidades principales se encuentran:
+
+- Presentar las interfaces de usuario.
+- Permitir el ingreso de información para configurar los viajes.
+- Mostrar la información relacionada con destinos, actividades e itinerarios.
+- Facilitar la navegación entre las funcionalidades de la aplicación.
+- Presentar los resultados y la información obtenida desde el backend.
+
+La interfaz se desarrolla de manera independiente de la lógica de negocio y de la persistencia de los datos, permitiendo que cada parte del sistema tenga responsabilidades diferenciadas.
+
+## 4.2. Backend
+
+El backend constituye la capa encargada de procesar las solicitudes y gestionar la lógica de negocio de SmartTrip Planner.
+
+Se desarrolla con **Java, Spring Boot y Maven**. Su organización contempla componentes con responsabilidades específicas:
+
+- **Controladores:** reciben y gestionan las solicitudes provenientes del frontend.
+- **Servicios:** coordinan las operaciones y la lógica de negocio.
+- **Repositorios:** gestionan las consultas y operaciones de acceso a los datos.
+- **Entidades:** representan los objetos principales del sistema y su información.
+- **Seguridad:** contempla los mecanismos relacionados con la protección de los recursos y el control de acceso.
+
+Esta organización permite separar el procesamiento de las solicitudes del acceso a los datos y facilita el mantenimiento del código.
+
+El backend se comunica con Oracle Database para consultar y almacenar la información necesaria para las funcionalidades del sistema.
+
+## 4.3. Base de Datos
+
+### 4.3.1. Tecnología utilizada
+
+SmartTrip Planner utiliza **Oracle Database** como sistema de gestión de bases de datos relacionales. La administración y ejecución de las consultas se realiza mediante Oracle SQL Developer.
+
+La base de datos permite almacenar y relacionar la información de usuarios, viajes, intereses, actividades, itinerarios, vuelos, alojamientos, colaboradores e invitaciones.
+
+El modelo utiliza claves primarias, claves foráneas y restricciones de integridad para mantener la consistencia de los datos.
+
+### 4.3.2. Tablas del modelo de datos
+
+El modelo relacional está compuesto por las siguientes tablas:
+
+| Tabla | Descripción |
+|---|---|
+| `USUARIO` | Almacena la información de los usuarios registrados. |
+| `VIAJE` | Contiene los datos principales de cada viaje, como origen, destino, fechas y presupuesto. |
+| `INTERES` | Registra los intereses que pueden asociarse con viajes y actividades. |
+| `VIAJE_INTERES` | Relaciona los viajes con los intereses seleccionados. |
+| `ACTIVIDAD` | Almacena la información de las actividades disponibles, incluyendo ubicación, descripción y costo. |
+| `ACTIVIDAD_INTERES` | Relaciona las actividades con los intereses correspondientes. |
+| `ITINERARIO` | Representa el itinerario asociado a un viaje. |
+| `DIA_ITINERARIO` | Registra los días que componen un itinerario. |
+| `ITINERARIO_ACTIVIDAD` | Relaciona las actividades con los días del itinerario y establece su orden. |
+| `ALOJAMIENTO` | Almacena la información del alojamiento asociado a un itinerario. |
+| `VUELO` | Registra información sobre los vuelos relacionados con un viaje. |
+| `HISTORIAL_PRECIO_VUELO` | Permite almacenar registros históricos de los precios de los vuelos. |
+| `COLABORADOR_VIAJE` | Registra los usuarios que colaboran en un viaje y sus roles. |
+| `INVITACION` | Almacena las invitaciones para colaborar en un viaje, junto con sus roles, estados y fechas de expiración. |
+
+### 4.3.3. Relaciones entre las tablas
+
+Las principales relaciones del modelo son las siguientes:
+
+- **USUARIO – VIAJE:** un usuario puede tener varios viajes. Cada viaje tiene un usuario propietario.
+- **VIAJE – INTERES:** la relación muchos a muchos se implementa mediante `VIAJE_INTERES`.
+- **ACTIVIDAD – INTERES:** la relación muchos a muchos se implementa mediante `ACTIVIDAD_INTERES`.
+- **VIAJE – ITINERARIO:** cada viaje puede tener como máximo un itinerario.
+- **ITINERARIO – DIA_ITINERARIO:** un itinerario puede estar compuesto por varios días.
+- **DIA_ITINERARIO – ACTIVIDAD:** la relación se implementa mediante `ITINERARIO_ACTIVIDAD`, que permite establecer el orden de las actividades de cada día.
+- **ITINERARIO – ALOJAMIENTO:** cada itinerario puede tener como máximo un alojamiento.
+- **VIAJE – VUELO:** un viaje puede tener varios vuelos asociados.
+- **VUELO – HISTORIAL_PRECIO_VUELO:** un vuelo puede tener varios registros históricos de precios.
+- **VIAJE – USUARIO:** la relación de colaboración se implementa mediante `COLABORADOR_VIAJE`, que permite registrar usuarios adicionales y sus permisos de lectura o edición.
+- **VIAJE – INVITACION:** un viaje puede tener varias invitaciones para incorporar colaboradores.
+
+### 4.3.4. Restricciones de integridad
+
+El modelo incorpora restricciones para preservar la consistencia de los datos.
+
+- **Claves primarias (`PRIMARY KEY`):** identifican de forma única los registros de las tablas.
+- **Claves foráneas (`FOREIGN KEY`):** mantienen la integridad referencial entre las tablas relacionadas.
+- **Restricciones de unicidad (`UNIQUE`):** evitan duplicados en campos y combinaciones específicas.
+- **Restricciones de validación (`CHECK`):** limitan los valores permitidos en determinados atributos.
+- **Valores predeterminados (`DEFAULT`):** asignan valores iniciales a ciertos campos.
+
+Entre las reglas definidas en el script se encuentran:
+
+- El correo del usuario debe ser único.
+- El nombre de cada interés debe ser único.
+- La fecha de finalización de un viaje no puede ser anterior a su fecha de inicio.
+- El presupuesto de un viaje no puede ser negativo cuando se especifica.
+- Los costos de las actividades y los precios de los vuelos no pueden ser negativos cuando se proporcionan.
+- El orden de las actividades dentro de un día debe ser mayor que cero.
+- Los roles de colaboración e invitación deben corresponder a `EDITOR` o `READER`.
+- El estado de una invitación debe pertenecer a los valores permitidos: `PENDIENTE`, `ACEPTADA`, `RECHAZADA` o `EXPIRADA`.
+- El precio registrado en el historial de vuelos no puede ser negativo.
+- La fecha de llegada de un vuelo, cuando se especifica, no puede ser anterior a la fecha de salida.
+
+Estas restricciones ayudan a mantener la integridad de la información desde la propia base de datos, complementando las validaciones que puedan realizarse en el backend.
+
+### 4.3.5. Consideraciones del modelo
+
+El esquema actual establece algunas restricciones que deben tenerse en cuenta durante el desarrollo:
+
+- Cada viaje puede tener como máximo un itinerario.
+- Cada itinerario puede tener como máximo un alojamiento.
+- La clave primaria de `ITINERARIO_ACTIVIDAD` impide registrar dos veces la misma actividad para un mismo día.
+- `HISTORIAL_PRECIO_VUELO` permite almacenar varios registros de precio para un vuelo, pero la actualización automática del historial requiere lógica adicional.
+- `INVITACION` permite almacenar las invitaciones y sus estados, pero su envío y procesamiento dependen de la implementación del backend.
+- `COLABORADOR_VIAJE` registra los roles de los colaboradores, pero la aplicación debe comprobar los permisos al ejecutar las operaciones correspondientes.
+
+Estas consideraciones permiten distinguir las reglas definidas directamente en la base de datos de las funcionalidades que requieren procesamiento adicional en la aplicación.
+
+### 4.3.6. Diagrama del modelo de datos
+
+El diagrama entidad-relación representa las tablas de Oracle Database, sus atributos principales, las claves primarias y foráneas y las relaciones que permiten organizar la información de usuarios, viajes, intereses, actividades, itinerarios, vuelos, alojamientos y colaboradores.
+
+**Imagen del diagrama entidad relacion:**
+
+<img width="1574" height="845" alt="ModeloBD_ENTIDAD" src="https://github.com/user-attachments/assets/9fc0dce3-ee03-4b9c-a18a-bfdfcaf8bb0d" />
+
+<img width="1564" height="795" alt="MODELOBD_RELACION" src="https://github.com/user-attachments/assets/5192b87d-e1aa-4878-9367-d38764b73851" />
+
+
+# 5. Diagramas del Sistema
+
+En esta sección se presentan los diagramas elaborados para representar la estructura, las interacciones y los procesos de SmartTrip Planner.
+
+Cada diagrama describe una perspectiva diferente del sistema y permite comprender cómo se organizan sus componentes, cómo se comunican entre sí y cómo se desarrollan las operaciones principales de planificación de viajes.
+
+## 5.1. Diagrama de clases
+
+El diagrama de clases representa la estructura estática de SmartTrip Planner. Identifica las clases del sistema, sus atributos, métodos y relaciones.
+
+Permite comprender cómo se modelan los elementos del dominio y cómo se relacionan los objetos necesarios para gestionar usuarios, viajes, actividades e itinerarios.
+
+**Imagen del diagrama de clases:**
+
+<img width="2087" height="799" alt="Diagrama de clases" src="https://github.com/user-attachments/assets/60008f7a-9809-4e8f-af06-a90a5cdecb5f" />
+
+## 5.2. Diagrama de componentes
+
+El diagrama de componentes representa la organización de los principales módulos de SmartTrip Planner y las relaciones entre ellos.
+
+Permite visualizar la distribución de responsabilidades entre el frontend desarrollado con React, los controladores y servicios del backend, los repositorios, el modelo de entidades y los componentes de seguridad. También muestra las conexiones que permiten el intercambio de información entre las diferentes partes del sistema.
+
+**Imagen del diagrama de componentes:**
+
+<img width="1600" height="613" alt="Diagrama de componentes" src="https://github.com/user-attachments/assets/1c7790b9-d6b8-4389-abe7-954db87d431e" />
+
+
+## 5.3. Diagrama de despliegue
+
+El diagrama de despliegue representa la distribución de los elementos de software en los entornos donde se ejecuta SmartTrip Planner.
+
+Permite identificar los nodos de ejecución, los componentes alojados en ellos y las conexiones necesarias para la comunicación entre el frontend, el backend, Oracle Database y los servicios externos contemplados en el proyecto.
+
+Su objetivo es mostrar cómo se organizan los elementos tecnológicos necesarios para ejecutar la aplicación.
+
+**Imagen del diagrama de despliegue:**
+
+<img width="1600" height="925" alt="DiagramaDespliegue" src="https://github.com/user-attachments/assets/1e0a8772-8c20-47ad-86ab-f26a22e03b46" />
+
+
+## 5.4. Diagrama de procesos
+
+El diagrama de procesos describe el flujo general de actividades que permite planificar un viaje mediante SmartTrip Planner.
+
+Representa las acciones del usuario y las tareas ejecutadas por el sistema, desde el acceso a la aplicación y la configuración del viaje hasta la selección de actividades, la consulta de opciones complementarias y la generación, revisión y guardado del itinerario.
+
+También permite identificar las decisiones que modifican el flujo y las actividades que deben completarse para construir un plan de viaje de acuerdo con las preferencias y el presupuesto del usuario.
+
+**Imagen del diagrama de procesos:**
+
+<img width="1688" height="565" alt="Parte 1 diagrama de procesos" src="https://github.com/user-attachments/assets/24fd7b4b-75ae-42b6-a2ae-313f8689c300" />
+
+<img width="1424" height="542" alt="Parte2_DiagramadeProcesos" src="https://github.com/user-attachments/assets/7298a3f5-18a5-4ced-bd87-8ccec19ce150" />
+
+## 5.5. Diagrama de secuencia
+
+El diagrama de secuencia representa las interacciones entre los actores y los componentes de SmartTrip Planner a lo largo del tiempo.
+
+Mediante mensajes ordenados, muestra cómo se comunican los elementos para ejecutar una funcionalidad, incluyendo las solicitudes realizadas, las respuestas recibidas y el orden de las operaciones.
+
+En el contexto de la arquitectura del proyecto, permite comprender cómo una solicitud puede pasar desde el frontend hacia un controlador, continuar hacia los servicios y repositorios correspondientes y producir una respuesta que finalmente se presenta al usuario.
+
+La descripción específica corresponde a la funcionalidad representada en el diagrama elaborado por el equipo.
+
+**Imagen del diagrama de Secuencia:**
+
+<img width="2464" height="7292" alt="parte1_autenticacion_a_presupuesto jpg" src="https://github.com/user-attachments/assets/055e4411-98e4-4f2f-b919-450973cdfaad" />
+
+<img width="2464" height="4947" alt="parte2_mapas_a_panel jpg" src="https://github.com/user-attachments/assets/8c5a78fd-ba51-41c8-9c3f-06a3c816cb38" />
+
+
+
+
+
+
+
